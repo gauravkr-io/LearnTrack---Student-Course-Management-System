@@ -9,6 +9,9 @@ public class InputValidator {
     }
 
     public static int parseInt(String text) {
+        if (text == null) {
+            throw new InvalidInputException("Please enter a number.");
+        }
         try {
             return Integer.parseInt(text.trim());
         } catch (NumberFormatException e) {
@@ -26,10 +29,14 @@ public class InputValidator {
     public static String requireEmail(String email) {
         String cleaned = requireText(email, "Email");
         int atPosition = cleaned.indexOf('@');
-        boolean looksValid = atPosition > 0
-                && cleaned.indexOf('.', atPosition) > atPosition + 1
-                && !cleaned.endsWith(".")
-                && !cleaned.contains(" ");
+        boolean hasSingleAt = atPosition > 0 && atPosition == cleaned.lastIndexOf('@');
+        String domain = hasSingleAt ? cleaned.substring(atPosition + 1) : "";
+        boolean looksValid = hasSingleAt
+                && !cleaned.contains(" ")
+                && domain.contains(".")
+                && !domain.startsWith(".")
+                && !domain.endsWith(".")
+                && !domain.contains("..");
         if (!looksValid) {
             throw new InvalidInputException("'" + email + "' is not a valid email address.");
         }
