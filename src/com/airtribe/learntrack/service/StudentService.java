@@ -61,9 +61,9 @@ public class StudentService {
         return student;
     }
 
+    // records are never deleted, so enrollments always point to a real student
     public void removeStudent(int id) {
-        Student student = findStudentById(id);
-        studentRepository.remove(student);
+        deactivateStudent(id);
     }
 
     public Student deactivateStudent(int id) {

@@ -25,5 +25,5 @@ An `ArrayList` grows on its own as we call `add()`. It also gives us ready-made 
 ## Other small decisions
 
 - Code is split into layers. `entity` holds the data classes, `repository` stores them in lists, `service` has the rules, and `Main` only shows menus, reads input and calls services.
-- Students are never deleted from the menu. They are deactivated (`active = false`), as asked in the brief.
+- Students are never deleted. Deactivating sets `active = false`, as asked in the brief, and `removeStudent()` in the service does the same thing, so existing enrollments never point to a missing student.
 - Invalid input throws `InvalidInputException` and missing records throw `EntityNotFoundException`. `Main` catches them and prints a short message, so the program does not crash.
