@@ -1,6 +1,7 @@
 package com.airtribe.learntrack.repository;
 
 import com.airtribe.learntrack.entity.Enrollment;
+import com.airtribe.learntrack.exception.InvalidInputException;
 
 import java.util.ArrayList;
 
@@ -9,6 +10,9 @@ public class EnrollmentRepository {
     private ArrayList<Enrollment> enrollments = new ArrayList<>();
 
     public void save(Enrollment enrollment) {
+        if (enrollment == null) {
+            throw new InvalidInputException("Enrollment cannot be null.");
+        }
         enrollments.add(enrollment);
     }
 
